@@ -1682,8 +1682,8 @@ mlir::Value CIRGenFunction::emitCXXNewExpr(const CXXNewExpr *e) {
     // the reserved global operator.
     if (e->getOperatorDelete() &&
         !e->getOperatorDelete()->isReservedGlobalPlacementOperator()) {
-      cgm.errorNYI(e->getSourceRange(),
-                   "emitCXXNewExpr: reserved placement new with delete");
+      allocatorArgs.add(RValue::get(allocSize), getContext().getSizeType());
+      allocatorArgs.add(RValue::get(allocation.getPointer()), arg->getType());
     }
   } else {
     const FunctionProtoType *allocatorType =
